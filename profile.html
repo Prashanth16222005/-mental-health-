@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Analysis System - Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mental Health Analysis</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="moodtracker.html">Mood Tracker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="chatbot.html">AI Chatbot</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="journaling.html">Journal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="goals.html">Goals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resources.html">Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="emergency.html">Emergency</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light ms-2" id="themeToggle">🌙</button>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logoutUser()">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="text-center text-white mb-4">My Profile</h1>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="dashboard-card fade-in text-center">
+                    <div class="mb-3">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)); margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 40px; color: white;">
+                            👤
+                        </div>
+                        <h4 id="userName">User</h4>
+                        <p class="text-muted">Member since <span id="joinDate">Today</span></p>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="exportData()">📊 Export My Data</button>
+                </div>
+
+                <div class="dashboard-card fade-in">
+                    <h5>Progress Badges</h5>
+                    <div class="badge-container" id="badgesContainer">
+                        <!-- Badges will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="dashboard-card fade-in">
+                    <h3>Statistics Overview</h3>
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <h4 id="totalAnalyses">0</h4>
+                                <p>Analyses Done</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <h4 id="totalMoods">0</h4>
+                                <p>Mood Entries</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <h4 id="totalJournals">0</h4>
+                                <p>Journal Entries</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <h4 id="streakDays">0</h4>
+                                <p>Day Streak</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card fade-in">
+                    <h3>Mental Health Trends</h3>
+                    <div class="chart-container">
+                        <canvas id="profileChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card fade-in">
+                    <h3>Settings</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Notifications</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="moodReminders" checked>
+                                <label class="form-check-label" for="moodReminders">
+                                    Daily mood check-in reminders
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="affirmationReminders" checked>
+                                <label class="form-check-label" for="affirmationReminders">
+                                    Daily positive affirmations
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Privacy</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="dataSharing" checked>
+                                <label class="form-check-label" for="dataSharing">
+                                    Allow anonymous data sharing for research
+                                </label>
+                            </div>
+                            <button class="btn btn-danger mt-3" onclick="clearAllData()">Clear All Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

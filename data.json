@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "username": "testuser",
+      "password": "testpass",
+      "data": {
+        "moods": [
+          {
+            "date": "2023-10-01",
+            "mood": "happy"
+          }
+        ]
+      }
+    }
+  ]
+}

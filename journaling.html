@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Analysis System - Journal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mental Health Analysis</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="moodtracker.html">Mood Tracker</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="chatbot.html">AI Chatbot</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="journaling.html">Journal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="goals.html">Goals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resources.html">Resources</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="emergency.html">Emergency</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-outline-light ms-2" id="themeToggle">🌙</button>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="logoutUser()">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1 class="text-center text-white mb-4">My Journal</h1>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="dashboard-card fade-in">
+                    <h3>Write Your Thoughts</h3>
+                    <form id="journalForm">
+                        <div class="mb-3">
+                            <label for="journalTitle" class="form-label">Title (Optional)</label>
+                            <input type="text" class="form-control" id="journalTitle" placeholder="Give your entry a title...">
+                        </div>
+                        <div class="mb-3">
+                            <label for="journalContent" class="form-label">What's on your mind?</label>
+                            <textarea class="form-control" id="journalContent" rows="8" placeholder="Write freely about your thoughts, feelings, experiences..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">How are you feeling right now?</label>
+                            <div class="mood-selector">
+                                <button type="button" class="mood-btn btn btn-success" data-mood="happy">😊 Happy</button>
+                                <button type="button" class="mood-btn btn btn-warning" data-mood="neutral">😐 Neutral</button>
+                                <button type="button" class="mood-btn btn btn-danger" data-mood="sad">😢 Sad</button>
+                                <button type="button" class="mood-btn btn btn-info" data-mood="anxious">😰 Anxious</button>
+                                <button type="button" class="mood-btn btn btn-primary" data-mood="angry">😠 Angry</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-gradient btn-icon">
+                            <span>💾</span> Save Entry
+                        </button>
+                    </form>
+                </div>
+
+                <div class="dashboard-card fade-in mt-4">
+                    <h3>Recent Entries</h3>
+                    <div id="journalEntries">
+                        <!-- Journal entries will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card fade-in">
+                    <h4>Journal Insights</h4>
+                    <div class="mb-3">
+                        <strong>Total Entries:</strong> <span id="totalEntries">0</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>This Week:</strong> <span id="weeklyEntries">0</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Most Common Mood:</strong> <span id="commonMood">-</span>
+                    </div>
+                    <div class="mb-3">
+                        <strong>Writing Streak:</strong> <span id="writingStreak">0</span> days
+                    </div>
+                </div>
+
+                <div class="dashboard-card fade-in mt-4">
+                    <h4>Writing Prompts</h4>
+                    <div id="writingPrompts">
+                        <p class="mb-2">💡 <span id="currentPrompt">What made you smile today?</span></p>
+                        <button class="btn btn-outline-primary btn-sm" onclick="getNewPrompt()">New Prompt</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-card fade-in mt-4">
+                    <h4>Quick Actions</h4>
+                    <button class="btn btn-outline-success w-100 mb-2" onclick="exportJournal()">📊 Export Journal</button>
+                    <button class="btn btn-outline-info w-100 mb-2" onclick="viewSentimentTrends()">📈 View Trends</button>
+                    <button class="btn btn-outline-warning w-100" onclick="clearJournal()">🗑️ Clear All Entries</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="journaling.js"></script>
+</body>
+</html>
